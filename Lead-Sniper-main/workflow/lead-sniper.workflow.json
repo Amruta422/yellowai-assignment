@@ -1,0 +1,37 @@
+{
+  "name": "Lead Sniper JS Workflow",
+  "version": "1.0.0",
+  "trigger": {
+    "type": "polling",
+    "source": "GitHub Stargazers API",
+    "repo": "n8n-io/n8n",
+    "endpoint": "/repos/{owner}/{repo}/stargazers",
+    "acceptHeader": "application/vnd.github.star+json"
+  },
+  "steps": [
+    {
+      "name": "Load recent stargazers",
+      "action": "Fetch latest stargazers pages and compare with local state.json"
+    },
+    {
+      "name": "Enrich lead",
+      "action": "Call /users/{username} for every newly detected stargazer"
+    },
+    {
+      "name": "Filter high-value lead",
+      "condition": "followers > 100 OR public_repos > 50"
+    },
+    {
+      "name": "Generate AI pitch",
+      "action": "Use LLM when configured, otherwise fallback to deterministic pitch template"
+    },
+    {
+      "name": "Notify channel",
+      "action": "Send formatted message to Slack or Discord webhook"
+    }
+  ],
+  "state": {
+    "file": "data/state.json",
+    "purpose": "prevents duplicate alerts for the same stargazer"
+  }
+}

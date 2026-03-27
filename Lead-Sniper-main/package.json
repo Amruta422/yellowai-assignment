@@ -1,0 +1,19 @@
+{
+  "name": "lead-sniper",
+  "version": "1.0.0",
+  "description": "JavaScript automation for tracking high-value GitHub stargazers.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "check": "node --check src/index.js"
+  },
+  "keywords": [
+    "github",
+    "automation",
+    "slack",
+    "discord",
+    "lead-tracker"
+  ],
+  "license": "MIT"
+}
